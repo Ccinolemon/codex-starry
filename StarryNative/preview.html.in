@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><meta charset="utf-8">
+<title>星夜守望 · 龙娘动作预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101623;color:white;font:15px system-ui}
+#root{width:100vw;height:100vh;overflow:hidden}main{position:absolute;right:5%;bottom:8%;padding:24px;border:1px solid #ffffff35;background:#0e172ee0;border-radius:20px;box-shadow:0 8px 44px #06091a66}
+strong{font-size:20px;letter-spacing:2px}p{color:#bbc9ee;margin:8px 0 16px}
+button{cursor:pointer;font:inherit;border:0;border-radius:24px;padding:9px 18px;color:white;background:#424d7b}
+button:first-child{background:#e1e6ff;color:#172340}
+@media(max-width:950px){main{right:2vw;bottom:2vh;max-width:96vw;padding:12px}button{font-size:13px;padding:6px 9px;margin:3px}}
+</style>
+<div id="root"><main data-app-shell-main-surface="default" style="background:#0e172ee0!important">
+<strong>星夜守望</strong><p>选择动作，或静置几秒看她自由活动</p>
+<div data-codex-composer-root><button id="think" aria-label="发送">开始思考</button> <button data-pose="wink">托腮晃脚</button> <button data-pose="queen">侧颜回眸</button> <button data-pose="stretch">伸懒腰</button></div>
+</main></div>
+<script>
+const loaded=/*SCENE*/;
+const think=document.querySelector('#think');
+function work(active){
+ think.setAttribute('aria-label',active?'停止':'发送');
+ think.textContent=active?'完成思考':'开始思考';
+}
+think.onclick=()=>work(think.getAttribute('aria-label')!=='停止');
+let delay;
+for(const btn of document.querySelectorAll('[data-pose]'))btn.onclick=()=>{
+  clearTimeout(delay);
+  const wasBusy=think.getAttribute('aria-label')==='停止';
+  work(false);
+  delay=setTimeout(()=>document.dispatchEvent(new CustomEvent('starry-pose',{detail:btn.dataset.pose})),wasBusy?800:0);
+};
+</script></html>

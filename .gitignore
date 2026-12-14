@@ -1,0 +1,10 @@
+StarryNative/preview.html
+node_modules/
+*.log
+*.lnk
+.env*
+preferences.json
+native-session.json
+Thumbs.db
+.DS_Store
+__pycache__/

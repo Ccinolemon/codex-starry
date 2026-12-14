@@ -1,0 +1,90 @@
+/* Codex 星空. Only the app shell is transparent. Dialogs, menus and code keep native surfaces. */
+#root {
+  --starry-tint: rgb(15 17 24 / var(--starry-shade));
+  --starry-x: 25%;
+  background-color:var(--starry-tint)!important;
+  background-blend-mode:normal!important;
+  background-position:var(--starry-x) center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+@media (prefers-color-scheme:light) {
+  html:not([data-theme="dark"]) #root { --starry-tint:rgb(251 252 255 / var(--starry-shade)); }
+}
+html[data-theme="light"] #root { --starry-tint:rgb(251 252 255 / var(--starry-shade)); }
+@media (max-aspect-ratio: 3/2) { #root { --starry-x: 0%; } }
+@media (max-aspect-ratio: 4/5) { #root { --starry-x: 11%; } }
+@media (max-aspect-ratio: 3/5) { #root { --starry-x: 14%; } }
+#root :is([data-app-shell-frame], [data-app-shell-main-surface="default"], .main-surface, .app-shell-left-panel),
+#root :is(div,section,main):has([data-app-shell-main-surface="default"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+#root .app-shell-left-panel {backdrop-filter:none!important}
+#root [data-local-conversation-final-assistant] {background-color:transparent!important}
+#starry-lights {
+  position:fixed; inset:0; pointer-events:none!important; user-select:none;
+  overflow:hidden; z-index:1; contain:strict;
+}
+#starry-lights i {
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:#dbeaff; box-shadow:0 0 5px 1px #98bfff;
+  animation:starry-glimmer 4s ease-in-out infinite alternate;
+}
+#starry-lights i.fly {
+  background:#fff3ad; box-shadow:0 0 7px 2px #ffca58;
+  animation-name:starry-fly;
+}
+@keyframes starry-glimmer { from{opacity:.03} to{opacity:.46} }
+@keyframes starry-fly {
+  0%{transform:translate(0,8px);opacity:.03}
+  50%{transform:translate(9px,-6px);opacity:.47}
+  100%{transform:translate(-4px,-28px);opacity:.06}
+}
+@media (prefers-reduced-motion:reduce),print {#starry-lights{display:none}}
+@media print { #root{background:none!important} }
+#root{isolation:isolate}
+#starry-dragon{
+  position:fixed;top:0;left:0;width:1010px;height:941px;z-index:-1;
+  transform-origin:0 0;pointer-events:none!important;user-select:none;
+  contain:layout style;
+}
+#starry-dragon canvas {display:block;position:absolute;inset:0 auto auto 0;max-width:none!important}
+#starry-dragon canvas:first-child {width:1010px;height:941px}
+#starry-dragon canvas:nth-child(2){left:332px;top:194px;width:84px;height:50.75px}
+#starry-dragon canvas[hidden]{display:none}
+.starry-wisp,.starry-reply{position:absolute;opacity:0;pointer-events:none}
+.starry-wisp{
+  color:#fff6c8;left:486px;top:153px;width:4px;height:6px;background:currentColor;
+  box-shadow:0 0 5px 2px #ffd691,0 0 16px 6px #fcc76880;
+  border-radius:50%;transition:opacity .5s;animation:starry-drift 5s ease-in-out infinite alternate paused;
+}
+.starry-wisp i{position:absolute;right:2px;bottom:3px;transform-origin:right bottom;
+  width:14px;height:8px;border-radius:100% 0 98% 3%;transform:rotate(48deg);
+  background:linear-gradient(22deg,#ffedbd99,#b6c7ff66);border:1px solid #fff5cacc}
+.starry-wisp i+i{scale:-1 1;right:2px}
+#starry-dragon[data-mode=thinking] .starry-wisp{
+  opacity:.63;animation-play-state:running;
+}
+#starry-dragon[data-mode=thinking] .starry-wisp i{animation:starry-flap .31s ease-in-out infinite alternate}
+@keyframes starry-flap{to{transform:rotate(16deg) scaleY(.56)}}
+@keyframes starry-drift{
+  0%{transform:translate(24px,34px) rotate(13deg)}
+  46%{transform:translate(-17px,-4px) rotate(-6deg)}
+  100%{transform:translate(-46px,22px) rotate(-18deg)}
+}
+.starry-reply{left:414px;top:224px;font:26px/1 Georgia;color:#fff4cc;text-shadow:0 0 8px #ffb353}
+#starry-dragon[data-mode=reply] .starry-reply{animation:starry-reveal 1.55s ease-out both}
+@keyframes starry-reveal{
+  0%{transform:scale(0);opacity:0}24%{transform:translate(6px,-9px) scale(1);opacity:.87}
+  100%{transform:translate(21px,-44px) scale(.25) rotate(75deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce),print{#starry-dragon{display:none}}
+
+#starry-dragon[data-mode=queen] .starry-reply{left:284px;top:225px;animation:starry-reveal 2s .6s ease-out both}
+#starry-dragon[data-mode=wink] .starry-reply{left:554px;top:195px;color:#ffdaed;animation:starry-reveal 1.2s .4s ease-out both}
+/* The chat surface is painted by a sibling behind the active conversation. */
+#root [data-app-shell-surface-backing] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
